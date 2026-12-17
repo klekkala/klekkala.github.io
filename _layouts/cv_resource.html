@@ -1,0 +1,67 @@
+---
+layout: null
+---
+{% assign target = site.data.cv_links[page.resource] | strip %}
+{% assign scheme = target | slice: 0, 8 %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ page.project }} · {{ page.title | escape }} | Kiran Lekkala</title>
+  {% if scheme == 'https://' %}
+  <link rel="canonical" href="{{ target | escape }}">
+  <meta http-equiv="refresh" content="0; url={{ target | escape }}">
+  {% endif %}
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #fafbfc; color: #162c3c; font: 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
+    main { max-width: 44rem; margin: 0 auto; padding: clamp(2rem, 9vh, 6rem) clamp(1.3rem, 5vw, 3rem) 3rem }
+    a { color: #105c79; text-underline-offset: .22em; text-decoration-thickness: 1px }
+    a:hover { color: #823849 }
+    a:focus-visible { outline: 3px solid #168092; outline-offset: 4px }
+    header { border-bottom: 1px solid #cbd7df; padding-block: 0 1.2rem; margin-bottom: clamp(2.2rem, 8vh, 5rem) }
+    header a { font-size: 1.125rem; font-weight: 650; text-decoration: none; color: inherit }
+    .project { font-size: .9375rem; font-weight: 600; color: #105c79; letter-spacing: .025em }
+    h1 { font: 500 clamp(2.25rem, 6.8vw, 3.5rem)/1.12 Georgia, serif; letter-spacing: -.035em; margin: .6rem 0 1.15rem }
+    p { color: #425764; margin: 0; max-width: 35rem; font-size: 1.125rem }
+    section { margin-top: 2.7rem; border-top: 1px solid #cbd7df; padding-top: 1.5rem }
+    h2 { margin: 0 0 .45rem; font-size: 1.125rem; font-weight: 600; line-height: 1.45 }
+    small { color: #4a6170; font-size: .9375rem }
+    nav { display: flex; flex-wrap: wrap; column-gap: 1.4rem; margin-top: .8rem }
+    nav a { padding: .65rem 0; font-weight: 550 }
+  </style>
+</head>
+<body>
+  <main>
+    <header><a href="/">Kiran Lekkala</a></header>
+    <div class="project">{{ page.project }}</div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if scheme == 'https://' %}
+    <p><a href="{{ target | escape }}">Open {{ page.title | downcase | escape }}</a></p>
+    {% else %}
+    <p>{{ page.status | escape }}</p>
+    {% endif %}
+    <section aria-labelledby="paper">
+      {% if page.project == 'VEP' %}
+      <h2 id="paper">Value Explicit Pretraining for Learning Transferable Representations</h2>
+      <small>IEEE Robotics and Automation Letters · 2026</small>
+      <nav aria-label="Published work">
+        <a href="https://liralab.usc.edu/pdfs/publications/lekkala2026value.pdf">Paper (PDF)</a>
+        <a href="https://henghuib.github.io/images/VEP.mp4">Navigation demo (MP4)</a>
+        <a href="https://doi.org/10.1109/LRA.2026.3671536">DOI</a>
+      </nav>
+      {% else %}
+      <h2 id="paper">USCILab3D: A Large-scale, Long-term, Semantically Annotated Outdoor Dataset</h2>
+      <small>NeurIPS · Datasets and Benchmarks Track · 2024</small>
+      <nav aria-label="Published work">
+        <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/628433f240414517fd95164b4275f5cc-Paper-Datasets_and_Benchmarks_Track.pdf">Paper (PDF)</a>
+        <a href="https://sites.google.com/usc.edu/beonav/home">Dataset website</a>
+        <a href="https://henghuib.github.io/images/uscilab3d.gif">Demo (GIF)</a>
+      </nav>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

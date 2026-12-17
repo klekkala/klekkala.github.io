@@ -1,0 +1,6 @@
+# Set a value to the public HTTPS URL when the resource is released.
+# Empty values keep the resource page and its links to the published work.
+vep-code: ""
+vep-models: ""
+vep-results: ""
+uscilab3d-code: ""
