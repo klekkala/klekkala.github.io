@@ -27,7 +27,7 @@ layout: null
     h1 { font: 500 clamp(2.25rem, 6.8vw, 3.5rem)/1.12 Georgia, serif; letter-spacing: -.035em; margin: .6rem 0 1.15rem }
     p { color: #425764; margin: 0; max-width: 35rem; font-size: 1.125rem }
     figure { margin: 1.5rem 0 0; max-width: 506px }
-    figure img { display: block; width: 100%; height: auto; border-radius: .45rem }
+    figure video, figure img { display: block; width: 100%; height: auto; border-radius: .45rem }
     figcaption { display: flex; flex-wrap: wrap; gap: .3rem 1rem; justify-content: space-between; margin-top: .6rem; font-size: .9375rem; color: #4a6170 }
     section { margin-top: 2.7rem; border-top: 1px solid #cbd7df; padding-top: 1.5rem }
     h2 { margin: 0 0 .45rem; font-size: 1.125rem; font-weight: 600; line-height: 1.45 }
@@ -53,7 +53,8 @@ layout: null
       <small>IEEE Robotics and Automation Letters · 2026</small>
       <nav aria-label="Published work">
         <a href="https://liralab.usc.edu/pdfs/publications/lekkala2026value.pdf">Paper (PDF)</a>
-        <a href="https://henghuib.github.io/images/VEP.mp4">Navigation demo (MP4)</a>
+        <a href="https://sites.google.com/view/value-explicit-pretraining/">Project website</a>
+        {% unless page.resource == 'vep-demo' %}<a href="/go/vep-demo/">Navigation demo</a>{% endunless %}
         <a href="https://doi.org/10.1109/LRA.2026.3671536">DOI</a>
       </nav>
       {% else %}

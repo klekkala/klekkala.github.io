@@ -14,7 +14,7 @@
   - label: Website
     url: https://sites.google.com/view/value-explicit-pretraining/
   - label: Demo
-    url: https://henghuib.github.io/images/VEP.mp4
+    url: https://klekkala.github.io/go/vep-demo/
 
 - id: uscilab3d
   title: "USCILab3D: A Large-scale, Long-term, Semantically Annotated Outdoor Dataset"
