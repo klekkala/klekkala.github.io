@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USC iLab3D · Dataset refinement | Kiran Lekkala</title>
+  <meta name="description" content="Kiran Lekkala’s follow-up research on USC iLab3D. Compare the LiDAR map before and after filtering, inspect camera alignment and examine repeat visits.">
+  <meta name="theme-color" content="#fafaf7">
+  <link rel="canonical" href="https://klekkala.github.io/go/uscilab3d-results/">
+  <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="study.css">
+  <script src="study.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#research">Skip to results</a>
+  <header>
+    <a class="signature" href="/">Kiran Lekkala</a>
+    <nav aria-label="USC iLab3D resources">
+      <a href="https://sites.google.com/view/uscilab3d/">Website</a>
+      <a href="#demo">Demo</a>
+      <a href="/go/uscilab3d-code/" title="Dataset downloader · release pending">Code</a>
+      <a href="/go/uscilab3d-demo/" title="Real-time world model · in development">World Model</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="project">
+      <div class="intro">
+        <p class="eyebrow">Follow-up research &nbsp; / &nbsp; December 2026</p>
+        <h1 id="project">USC iLab3D</h1>
+        <p class="subtitle">Dataset refinement, calibration and validation</p>
+        <p>I revisited the recordings from Beobot-v3 to align the cameras with LiDAR, clean the campus map and distinguish real changes from gaps in coverage.</p>
+        <div class="jump"><a href="#research">Methods &amp; results ↓</a><a href="#paper">Original paper</a></div>
+      </div>
+      <figure id="demo" tabindex="-1">
+        <div class="movie">
+          <video controls playsinline muted preload="none" poster="arches.webp" width="960" height="540" aria-label="Silent flight through a LiDAR reconstruction of the campus arches" aria-describedby="filmnote">
+            <source src="flight.webm" type="video/webm">
+            <source src="flight.mp4" type="video/mp4">
+          </video>
+          <button id="play" hidden aria-label="Play the 26-second LiDAR fly-through"><span></span>Play demo</button>
+        </div>
+        <figcaption id="filmnote"><strong>Recorded LiDAR · 26 s</strong> <span>13 visits to the campus arches</span></figcaption>
+        <p id="fallback" hidden>Watch the recorded flight on the <a href="https://sites.google.com/view/uscilab3d/">dataset website</a>.</p>
+      </figure>
+    </section>
+
+    <section id="research" aria-labelledby="cleanup">
+      <div class="chapter">
+        <div><div class="eyebrow">01 &nbsp; / &nbsp; Point cloud cleanup</div>
+          <h2 id="cleanup">What belongs in the static map?</h2>
+          <p>I aligned LiDAR sweeps from 163 visits and grouped the returns into 20 cm cells. When later beams repeatedly passed through a previously occupied cell, I checked nearby surfaces and predicted object classes before excluding it from the static layer.</p>
+          <p>Of <strong>115.13 million</strong> occupied cells, I retained <strong>94.46 million</strong> and set aside 20.67 million. The original measurements remain intact.</p>
+          <a class="download" href="selection.csv" download>Filter decisions by category (CSV) ↓</a>
+        </div>
+        <figure>
+          <div class="compare" id="comparison">
+            <img src="street-static.webp" width="1120" height="560" alt="Filtered street crossing with the measured pavement and surrounding trees visible">
+            <img src="street-all.webp" width="1120" height="560" class="original" alt="Same crossing before filtering, with dense returns above the roadway">
+            <div class="tags" aria-hidden="true"><span>Before</span><span>After</span></div>
+            <span id="divider" aria-hidden="true"></span>
+            <input id="split" aria-label="Compare the map before and after filtering" aria-describedby="slider-help" type="range" min="0" max="100" value="50">
+          </div>
+          <figcaption id="slider-help"><strong>Street crossing</strong><span>Drag the divider or use the arrow keys.</span></figcaption>
+          <p class="note">Both views use the same camera and color scale. The street sample contains 238,000 points before filtering and 145,114 afterward. The colors show height.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section id="calibration" aria-labelledby="align-title">
+      <div class="chapter">
+        <div>
+          <div class="eyebrow">02 &nbsp; / &nbsp; Camera calibration</div>
+          <h2 id="align-title">Aligning views across visits</h2>
+          <p>I held the robot trajectory fixed and changed the lens and camera mounting calibration. For each matching feature, I measured how far the observed point fell from the predicted epipolar line in both images.</p>
+          <p>The median error fell from <strong>5.61 to 1.10 pixels</strong> across 51,389 matches in 932 accepted pairs. This checks agreement between views. Absolute accuracy would require an independent survey.</p>
+          <a class="download" href="calibration-checks.csv" download>All 932 image pair checks (CSV) ↓</a>
+        </div>
+        <div class="results">
+          <div class="eyebrow">Median error across matched features</div>
+          <dl class="bars">
+            <div><dt>Original</dt><dd><i></i><b>5.61 px</b></dd></div>
+            <div><dt>Corrected</dt><dd><i></i><b>1.10 px</b></dd></div>
+          </dl>
+          <p>Median error decreased in <strong>876 pairs</strong> and increased in <strong>56</strong>. Repeated features such as identical windows can produce false matches.</p>
+          <p class="note">I tested 5,297 candidate image pairs. The 932 accepted pairs met the match count, agreement and image coverage criteria.</p>
+        </div>
+      </div>
+      <div class="pair geometry">
+        <figure>
+          <div class="photo">
+            <img src="pair-419-0.webp" alt="First camera view of the courtyard" width="896" height="504" loading="lazy">
+            <span class="ring" style="left:50.221875%;top:59.96667%"></span>
+          </div>
+          <figcaption><strong>First visit</strong><span>Matched feature in the courtyard</span></figcaption>
+        </figure>
+        <figure>
+          <div class="photo detail">
+            <svg viewBox="539.05 357.305 244 137.25" role="img" aria-labelledby="spot">
+              <title id="spot">Magnified view on a different day. The corrected line passes closer to the observed feature.</title>
+              <image href="pair-419-1.webp" x="0" y="0" width="1280" height="720"/>
+              <polyline id="original" points="699.44,504.18 690.79,492.85 682.14,481.52 673.49,470.2 664.84,458.88 656.2,447.56 647.55,436.24 638.91,424.93 630.27,413.62 621.63,402.31 612.99,391 604.35,379.69 595.7,368.38"/>
+              <polyline id="corrected" points="683.92,508.23 679.98,494.58 676.03,480.91 672.07,467.24 668.12,453.56 664.16,439.87 660.2,426.17 656.24,412.47 652.28,398.76 648.32,385.05 644.35,371.33 640.39,357.62 636.43,343.91"/>
+              <circle cx="661.05" cy="425.93" r="3"/>
+            </svg>
+          </div>
+          <figcaption><strong>Second visit · detail</strong><span>One feature, two calibrations</span></figcaption>
+        </figure>
+      </div>
+      <div class="key" aria-label="Courtyard example">
+        <span>Observed point</span><span>Original line · 17.72 px error</span><span>Corrected line · 0.84 px error</span>
+      </div>
+      <details>
+        <summary>How I checked the camera and LiDAR trajectories</summary>
+        <p>For 3,074 matches with LiDAR depth in both views, the median separation between the two 3D estimates was 4.81 cm. I computed the image errors above on a common undistorted grid, averaging the two directions for each match.</p>
+        <p>In a separate pass, I refined 6,496,564 camera poses and adjusted LiDAR registration for three visits. On 35 held-out sweeps from one turn, the median distance to nearby surfaces fell from 13.149 to 12.880 mm. Some camera track errors rose slightly. This local check covers that turn only.</p>
+      </details>
+    </section>
+
+    <section id="change" aria-labelledby="change-title">
+      <div class="chapter">
+        <div>
+          <div class="eyebrow">03 &nbsp; / &nbsp; Temporal changes</div>
+          <h2 id="change-title">Two evenings on the same lawn</h2>
+        </div>
+        <p>The first visit captured a table. Two days later, laser beams crossed the space it had occupied. That second observation let me mark the patch as clear on the later date. If no beam had reached it, I would have left its status unknown.</p>
+      </div>
+      <div class="pair">
+        <figure>
+          <div class="photo">
+            <img loading="lazy" src="visit-7445-a.webp" alt="Tables and umbrellas on the lawn, with a ring marking a tabletop" width="736" height="414">
+            <span class="ring" style="left:19.36%;top:60.31%"></span>
+          </div>
+          <figcaption><strong>June 26, 2023</strong><span>27 occupied cells</span></figcaption>
+        </figure>
+        <figure>
+          <div class="photo">
+            <img loading="lazy" src="visit-7445-b.webp" alt="The same lawn after the tables were removed, with the same area marked" width="736" height="414">
+            <span class="ring" style="left:28.95%;top:56.98%"></span>
+          </div>
+          <figcaption><strong>June 28, 2023</strong><span>27 clear cells</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="paper" class="chapter" aria-label="Research credits">
+      <div>
+        <div class="eyebrow">Follow-up work &nbsp; / &nbsp; 2026</div>
+        <h2>Kiran Lekkala</h2>
+        <p>I led the dataset cleanup and validation, set the filtering criteria and reviewed the results. I used Codex to implement and test the processing and visualization tools.</p>
+      </div>
+      <div>
+        <div class="eyebrow">Original dataset &nbsp; / &nbsp; NeurIPS 2024</div>
+        <h3><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/628433f240414517fd95164b4275f5cc-Paper-Datasets_and_Benchmarks_Track.pdf">USCILab3D: A Large-scale, Long-term, Semantically Annotated Outdoor Dataset ↗</a></h3>
+        <p>Kiran Lekkala*, Henghui Bao*, Peixu Cai, Wei Zer Lim, Chen Liu and Laurent Itti.</p>
+        <p class="note">* Equal contribution to the original paper.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Explore the <a href="https://sites.google.com/view/uscilab3d/">interactive map</a>. The <a href="/go/uscilab3d-code/">dataset downloader</a> and <a href="/go/uscilab3d-demo/">real-time world model</a> are in development.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

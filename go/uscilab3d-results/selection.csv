@@ -1,0 +1,9 @@
+code,description,centroids
+0,Retained,94458868
+1,Clear beams over pavement,8663358
+2,Clear beams in open space,3436453
+3,Vehicle or pedestrian cluster,3142107
+4,Below measured surface,404117
+5,Isolated return,123738
+6,Weak support over pavement,4724057
+7,Disconnected over pavement,177262
