@@ -1,0 +1,99 @@
+updated: December 2026
+groups:
+  - title: Industry
+    students:
+      - name: Antonio Revilla
+        organization: Amazon Web Services
+        role: Software Development Engineer, Machine Learning
+        url: https://www.linkedin.com/in/antonio-revilla-aa9a0a192/
+      - name: Arushi Chauhan
+        organization: Microsoft
+        role: Software Engineer II
+        url: https://www.linkedin.com/in/arushichauhan019/
+      - name: Boyuan Long
+        organization: xAI
+        url: https://www.linkedin.com/in/boyuanlong/
+      - name: Bumsik Kim
+        organization: Daedong Agtech
+        url: https://www.linkedin.com/in/bumsikk/
+      - name: Haopeng Zeng
+        organization: Marvell
+        role: Senior Digital IC Design Engineer
+        url: https://www.linkedin.com/in/haopengzeng/
+      - name: Jiwon Hae
+        organization: BCG X
+        role: Forward Deployed AI Engineer
+        url: https://www.linkedin.com/in/jiwonhae94/
+      - name: Libin Joseph
+        organization: Yaskawa Motoman
+        role: Robotic Software Engineer
+        url: https://www.linkedin.com/in/libinj/
+      - name: Liqiang Deng
+        organization: TikTok
+        role: Software Engineer
+        url: https://www.linkedin.com/in/liqiang-deng-18b837298/
+      - name: Prerana Shenoy
+        organization: Google
+        role: Software Engineer, YouTube Recommendations
+        url: https://www.linkedin.com/in/prerana-shenoy-s-p/
+      - name: Raveena Kshatriya
+        organization: Airbnb
+        role: Machine Learning Engineer
+        url: https://www.linkedin.com/in/raveena-kshatriya-795232126/
+      - name: Rhea Anand
+        organization: Amazon
+        role: Software Development Engineer
+        url: https://www.linkedin.com/in/rhea-anand186/
+      - name: Shubham Nagarkar
+        organization: Twin Health
+        role: AI Tech Lead
+        url: https://www.linkedin.com/in/shubham-nagarkar/
+      - name: Simon Khan
+        organization: Stripe
+        role: Software Engineer
+        url: https://www.linkedin.com/in/simonhkhan/
+      - name: Tin Hang Chui
+        organization: Google
+        role: Software Engineer
+        url: https://www.linkedin.com/in/tin-hang-chui/
+      - name: Varun Venkatesh
+        organization: Juicebox
+        role: Software Engineer
+        url: https://www.linkedin.com/in/varunvenkatesh97/
+      - name: Yvette Yu
+        organization: DoorDash
+        role: Machine Learning Engineer, Conversational AI
+        url: https://www.linkedin.com/in/yvetteyuu/
+  - title: Doctoral research
+    students:
+      - name: Mihai Bibireata
+        organization: UC Santa Barbara
+        role: PhD candidate, Biomolecular Science and Engineering
+        url: https://louis.mcdb.ucsb.edu/people/mihai-bibireata
+      - name: Shihan Zhao
+        organization: USC
+        role: PhD student, Computer Science
+        url: https://icaros.usc.edu/people/
+      - name: Zhenghao (Shawn) Li
+        organization: Penn State
+        role: PhD candidate, Computer Science and Engineering
+        url: https://shawnljn.github.io/about/
+other:
+  - name: Adam Chang
+  - name: Baladitya Swaika
+  - name: Chen Liu
+  - name: Eshan Bhargava
+  - name: Haopeng Zhe
+  - name: Haoran Zhang
+  - name: Henghrui Wang
+  - name: Henghui Bao
+    url: https://henghuib.github.io/
+  - name: Junhyuck Woo
+  - name: Kevin Lim
+    url: https://www.linkedin.com/in/wei-zer-lim-b01021203/
+  - name: Liu Wu
+  - name: Mohit Rajendra
+  - name: Nghi (Ethan) Le
+  - name: Peixu Cai
+  - name: Shaayan Syed
+  - name: Yingjie Chen

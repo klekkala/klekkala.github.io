@@ -7,13 +7,13 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : ""
+title                    : "Kiran Lekkala"
 title_separator          : "-"
 name                     : &name "Kiran Lekkala"
-description              : &description "personal description"
+description              : &description "Kiran Lekkala is a Sr. Computer Vision Researcher at Dolby Laboratories working on robotics, physical AI, 3D and 4D perception, and training data for foundation models."
 url                      : https://klekkala.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "academicpages/academicpages.github.io"
+repository               : "klekkala/klekkala.github.io"
 teaser                   : ""
 breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
@@ -73,7 +73,7 @@ social:
 
 # Analytics
 analytics:
-  provider               :  "google-universal" # false (default), "google", "google-universal", "custom"
+  provider               :  false # false (default), "google", "google-universal", "custom"
   google:
     tracking_id          :
 
@@ -82,14 +82,14 @@ analytics:
 author:
   name             : "Kiran Lekkala"
   avatar           : "profilepic.png"
-  bio              : "Researcher in Machine Learning and Robotics"
-  location         : "Los Angeles"
-  employer         :
+  bio              : "Sr. Computer Vision Researcher"
+  location         : "Atlanta, GA"
+  employer         : "Dolby Laboratories"
   pubmed           :
   googlescholar    : "https://scholar.google.com/citations?user=uDKnFSgAAAAJ&hl=en"
-  email            : "klekkala@usc.edu"
+  email            : "kiran.klekk@gmail.com"
   researchgate     : "https://www.researchgate.net/profile/Kiran_Lekkala"
-  uri              : "klekkala.github.io"
+  uri              : "https://klekkala.github.io"
   bitbucket        : "klekkala"
   codepen          :
   dribbble         :
@@ -103,7 +103,7 @@ author:
   impactstory      : #"https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
   lastfm           :
   linkedin         : "kiran-lekkala-61733a99"
-  orcid            : "http://orcid.org/0000-0003-0731-3918"
+  orcid            : "https://orcid.org/0000-0003-0731-3918"
   pinterest        :
   soundcloud       :
   stackoverflow    : # http://stackoverflow.com/users/123456/username
@@ -124,6 +124,20 @@ include:
   - files
   - papers
 exclude:
+  # Keep the historical personal documents in the repository, out of the public build.
+  - files/CV.pdf
+  - files/cover_letter.pdf
+  - files/kiran_cv.pdf
+  - files/kiran_resume_5Dec2023.pdf
+  - _pages/author-profile.html
+  - _pages/talkmap.html
+  - talkmap
+  - talkmap.ipynb
+  - talkmap.py
+  - mock_home.md
+  - CONTRIBUTING.md
+  - PORTFOLIO.md
+  - tools
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -180,7 +194,9 @@ collections:
     output: true
     permalink: /:collection/:path/
   publications:
-    output: true
+    # Legacy collection entries used HTML permalinks with .pdf extensions.
+    # The portfolio links directly to the papers in _data/selected_papers.yml.
+    output: false
     permalink: /:collection/:path/
   portfolio:
     output: true

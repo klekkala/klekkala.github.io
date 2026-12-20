@@ -1,0 +1,98 @@
+---
+layout: portfolio
+title: Research and projects
+description: Robotics, 3D perception, visual navigation and generative vision projects by Kiran Lekkala.
+permalink: /research/
+cloud: true
+---
+<section class="page-intro">
+  <a class="crumb" href="{{ '/' | relative_url }}">{% include portfolio-icon.html name="left" %} Home</a>
+  <h1>Research &amp; projects</h1>
+  <p>How much can a robot learn just by watching? I work on that question from both sides, building robots to collect data and training models to make sense of it.</p>
+</section>
+
+<div class="stories">
+  <article id="uscilab3d">
+    <div>
+      <span class="eyebrow">USC iLab · NeurIPS 2024</span>
+      <h2>Mapping USC with Beobot</h2>
+      <p>I built Beobot-v3, a mobile robot with five cameras and a 32-beam LiDAR. We drove it across USC’s campus for a year, revisiting paths in different weather and lighting.</p>
+      <p>We collected 18 million images and 1.8 million point clouds for <strong>USCILab3D</strong>. The dataset includes semantic labels for 267 categories, making it possible to study how objects appear from different angles and how places change over time.</p>
+      <div class="resources">
+        {% include paper-link.html id="uscilab3d" label="NeurIPS paper" %}
+        <a class="link-arrow" href="https://sites.google.com/view/uscilab3d/">Dataset website {% include portfolio-icon.html name="external" %}</a>
+        <a href="https://klekkala.github.io/go/uscilab3d-results/">Methods &amp; results</a>
+        <a class="link-arrow" href="https://klekkala.github.io/go/uscilab3d-demo/">World model (in progress) {% include portfolio-icon.html name="external" %}</a>
+      </div>
+    </div>
+    <div class="media-pair">
+      {% include campus-viewer.html %}
+      <figure class="robot-film">
+        <video controls playsinline muted preload="none" poster="{{ '/assets/portfolio/beobot.webp' | relative_url }}" aria-label="Beobot moving down a USC hallway, silent video">
+          <source src="{{ '/assets/portfolio/beobot.mp4' | relative_url }}" type="video/mp4">
+          <source src="{{ '/assets/portfolio/beobot.webm' | relative_url }}" type="video/webm">
+          <a href="{{ '/assets/portfolio/beobot.mp4' | relative_url }}">Open the Beobot video (MP4)</a>
+        </video>
+        <figcaption>Beobot in the hallway at USC</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article id="navigation">
+    <div>
+      <span class="eyebrow">USC iLab · ISRR &amp; CVPR Workshops 2024</span>
+      <h2>From simulation to the street</h2>
+      <p>I pretrained a world model in CARLA to turn images from a forward-facing camera into a bird’s-eye map. I then deployed a robust end-to-end system on a differential-drive robot using ROS.</p>
+      <p>In real-world trials the robot reached its goal <strong>65% of the time</strong>, compared with 46% for a ResNet baseline.</p>
+      <div class="resources">
+        {% include paper-link.html id="world-model" label="World model (PDF)" %}
+        {% include paper-link.html id="simulator" label="Simulator paper" %}
+      </div>
+    </div>
+    <figure>
+      <img loading="lazy" src="{{ '/assets/portfolio/carla.webp' | relative_url }}" alt="A policy trained in CARLA runs on a physical mobile robot">
+      <figcaption>Transferring a navigation policy from CARLA to a robot</figcaption>
+    </figure>
+  </article>
+  <article id="open-x">
+    <div>
+      <span class="eyebrow">Open X-Embodiment Collaboration · ICRA 2024</span>
+      <h2>Learning across robots</h2>
+      <p>Robots differ in the way they see, move and manipulate objects. As part of the Open X-Embodiment Collaboration, I coauthored work on how training across datasets from different robots can improve a robot’s ability to learn new skills.</p>
+      <div class="resources">
+        {% include paper-link.html id="open-x" label="Paper" %}
+        <a href="https://robotics-transformer-x.github.io/">RT-X project</a>
+        <span class="award">{% include portfolio-icon.html name="award" %}Best Conference Paper</span>
+      </div>
+    </div>
+    <figure>
+      <img loading="lazy" src="{{ '/assets/portfolio/open-x.webp' | relative_url }}" alt="Robots working in different environments in the Open X-Embodiment datasets">
+      <figcaption>Examples from Open X-Embodiment</figcaption>
+    </figure>
+  </article>
+  <article id="vep">
+    <div>
+      <span class="eyebrow">USC · IEEE RA-L 2026</span>
+      <h2>Learning from videos without action labels</h2>
+      <p>Imagine watching a robot approach a goal without seeing the commands that moved it. Which frames would help another robot learn the task?</p>
+      <p>I developed <strong>Value Explicit Pretraining</strong> to learn visual representations from demonstrations with sparse rewards and no action labels. Across navigation and Atari benchmarks, we saw up to a threefold improvement in sample efficiency.</p>
+      <div class="resources">{% include paper-link.html id="vep" label="RA-L paper (PDF)" %}<a href="https://sites.google.com/view/value-explicit-pretraining/">Project website</a><a href="https://henghuib.github.io/images/VEP.mp4">Demo</a></div>
+    </div>
+  </article>
+  <article id="vision">
+    <div>
+      <span class="eyebrow">Dolby Laboratories · Computer vision</span>
+      <h2>3D and 4D perception</h2>
+      <p>I designed and built a multi-view 3D human pose estimation system using a custom transformer-based network for asynchronous, heterogeneous camera streams. I also developed a pipeline that uses foundation models to synthesize novel views of dynamic scenes from egocentric video or multi-view captures. In separate work, I used multi-view images to estimate 3D part labels for articulated objects.</p>
+      <p>My research internship at Dolby led to our ICNC 2026 paper. Our agentic pipeline uses a fine-tuned large language model to plan camera paths from text prompts and sparse 3D scene features and renders video from novel viewpoints using 3D Gaussian splatting.</p>
+      <div class="resources">{% include paper-link.html id="rendering" label="Language-guided rendering (PDF)" %}</div>
+    </div>
+  </article>
+  <article id="speech">
+    <div>
+      <span class="eyebrow">Independent project · Speech recognition</span>
+      <h2>From recordings to transcripts</h2>
+      <p>I designed an end-to-end audio system that runs multiple speech recognition models, identifies when different people speak and aligns individual words with the recording. I generated 10K transcripts from 11K hours of audio. I also developed agentic proofreading pipelines and benchmarked four speech recognition models.</p>
+    </div>
+  </article>
+</div>
+<p class="end-link"><a class="link-arrow" href="{{ '/' | relative_url }}#publications">Selected publications {% include portfolio-icon.html name="arrow" %}</a></p>

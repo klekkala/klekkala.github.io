@@ -1,0 +1,106 @@
+---
+layout: portfolio
+title: Robotics & Physical AI
+permalink: /
+redirect_from:
+  - /home/
+  - /home.html
+---
+<header class="profile" id="research">
+  <h1>Kiran Lekkala</h1>
+  <div class="intro">
+    <div>
+      <p>I’m a Senior Computer Vision Researcher at <strong>Dolby Laboratories</strong>. I work on 3D and 4D perception, from estimating human pose across unsynchronized cameras to rendering dynamic scenes from new viewpoints. I build large&#8209;scale data pipelines for training foundation models.</p>
+      <p>I earned my PhD in Computer Science at the <a href="https://www.usc.edu/">University of Southern California</a>, advised by <a href="https://viterbi.usc.edu/directory/faculty/Itti/Laurent">Laurent Itti</a>. My research focused on pretraining vision encoders and world models for robot navigation. I built <a href="{{ '/research/' | relative_url }}#uscilab3d">Beobot-v3</a> to collect the USCILab3D dataset over a year on campus.</p>
+    </div>
+    <img class="portrait" src="{{ '/assets/portfolio/kiran.webp' | relative_url }}" alt="Kiran Lekkala" width="198" height="198">
+  </div>
+  {% include profile-links.html %}
+</header>
+
+<section class="news" aria-labelledby="news-title">
+  <h2 id="news-title">News</h2>
+  <ul>
+    <li><time datetime="2026-12">Dec 2026</time><span>I shared <a href="https://klekkala.github.io/go/uscilab3d-results/">new calibration results and a 3D flythrough</a> for USCILab3D.</span></li>
+    <li><time datetime="2026">2026</time><span>Our paper on <a href="#paper-vep">Value Explicit Pretraining</a> appeared in <em>IEEE Robotics and Automation Letters</em>.</span></li>
+    <li><time datetime="2026">2026</time><span>Our work on <a href="#paper-rendering">language-guided video rendering</a> appeared at ICNC.</span></li>
+  </ul>
+  <details>
+    <summary>More news</summary>
+    <ul>
+      <li><time datetime="2025-02">Feb 2025</time><span>I joined Dolby Laboratories as a Senior Computer Vision Researcher.</span></li>
+      <li><time datetime="2024">2024</time><span>I completed my PhD at USC. Our <a href="#paper-uscilab3d">USCILab3D dataset</a> appeared at NeurIPS.</span></li>
+      <li><time datetime="2024">2024</time><span><a href="#paper-open-x">Open X-Embodiment</a> won the <strong>Best Conference Paper</strong> award at ICRA.</span></li>
+    </ul>
+  </details>
+</section>
+
+<section id="publications" aria-labelledby="pub-title">
+  <div class="pub-heading">
+    <h2 id="pub-title">Selected Publications <span>(<a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>)</span></h2>
+    <label class="filters" hidden>
+      <span class="sr-only">Filter publications by research area</span>
+      <select id="topic">
+        <option value="All">All topics</option>
+        <option>Robotics</option>
+        <option>Computer vision</option>
+        <option>Machine learning</option>
+      </select>
+    </label>
+  </div>
+  <span class="sr-only" id="paper-count" aria-live="polite"></span>
+  <ul class="papers">
+    {% for paper in site.data.selected_papers %}
+      {% assign paper_url = paper.url | relative_url %}
+      <li id="paper-{{ paper.id }}" data-topics="{{ paper.topics | join: '|' }}">
+        <img class="thumbnail" src="{{ paper.image | relative_url }}" alt="{{ paper.alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+        <div>
+          <h3><a href="{{ paper_url | escape }}">{{ paper.title | escape }}</a></h3>
+          <p>{{ paper.authors | escape | replace: 'Kiran Lekkala', '<strong>Kiran Lekkala</strong>' }}{% if paper.equal %} <span class="equal">(*equal contribution)</span>{% endif %}</p>
+          <p><em>{{ paper.venue | escape }}</em>, {{ paper.year }}{% if paper.award %} <strong class="award">{{ paper.award }}</strong>{% endif %}</p>
+          <div class="links resources">
+            <a href="{{ paper_url | escape }}">Paper</a>
+            {% for link in paper.links %}<a href="{{ link.url | relative_url | escape }}">{{ link.label | escape }}</a>{% endfor %}
+          </div>
+          <p class="summary">{{ paper.summary | escape }}</p>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="experience" class="home-section" aria-labelledby="experience-title">
+  <div class="section-heading">
+    <h2 id="experience-title">Experience</h2>
+    <a class="link-arrow" href="{{ '/files/kiran_resume.pdf' | relative_url }}">CV (PDF)</a>
+  </div>
+  <div class="timeline">
+    <article>
+      <div class="time"><span>Feb 2025 – Present</span>Atlanta, GA</div>
+      <div>
+        <h3>Dolby Laboratories</h3>
+        <p class="job-title">Sr. Computer Vision Researcher</p>
+        <p>I build data pipelines for an HDR foundation model. I identify coverage gaps in training data and prioritize data collection to improve model performance.</p>
+        <p>I designed and built a multi-view 3D human pose estimation system using a custom transformer-based network for asynchronous, heterogeneous camera streams. I also developed a pipeline that uses foundation models to synthesize novel views of dynamic scenes from egocentric video or multi-view captures.</p>
+        <p class="patents">My work contributed to three patent applications Dolby filed in 2026.</p>
+      </div>
+    </article>
+    <article>
+      <div class="time"><span>Sep – Dec 2024</span>Sunnyvale, CA</div>
+      <div>
+        <h3>Dolby Laboratories</h3>
+        <p class="job-title">PhD Research Intern</p>
+        <p>I developed an agentic pipeline that uses a fine-tuned large language model to plan camera paths from text prompts and sparse 3D scene features and renders video from novel viewpoints using 3D Gaussian splatting.</p>
+      </div>
+    </article>
+    <article>
+      <div class="time"><span>Aug 2018 – Dec 2024</span>Los Angeles, CA</div>
+      <div>
+        <h3>University of Southern California</h3>
+        <p class="job-title">Graduate Research Assistant · iLab</p>
+        <p>I built mobile robots and trained visual navigation models in simulation. I also mentored <a class="text-link" href="{{ '/mentees/' | relative_url }}">41 undergraduate and master’s students</a>.</p>
+        <a class="link-arrow" href="{{ '/bio/' | relative_url }}">Education, teaching and service</a>
+      </div>
+    </article>
+  </div>
+</section>

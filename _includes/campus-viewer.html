@@ -1,0 +1,23 @@
+<figure class="viewer" id="campus-scans" aria-label="USCILab3D campus scans">
+  <div class="scan-area">
+    <img class="scan-still" src="{{ '/assets/portfolio/campus.webp' | relative_url }}" alt="A LiDAR scan of trees and buildings on the USC campus, colored by height." width="1200" height="840">
+    <canvas hidden tabindex="0" aria-label="USC campus point cloud. Drag or use arrow keys to rotate. Press R to reset."></canvas>
+    <span class="scan-id">USCILab3D</span>
+    <div class="viewer-tools" hidden>
+      <button type="button" data-reset title="Reset view" aria-label="Reset view">{% include portfolio-icon.html name="reset" %}</button>
+      <button type="button" data-expand title="Enlarge view" aria-label="Enlarge view" aria-expanded="false">
+        {% include portfolio-icon.html name="expand" %}{% include portfolio-icon.html name="close" %}
+      </button>
+    </div>
+    <span class="drag-note" hidden>{% include portfolio-icon.html name="drag" %}Drag to rotate</span>
+    <div class="scan-switch" hidden>
+      <button type="button" aria-label="Previous LiDAR scan" data-step="-1">{% include portfolio-icon.html name="left" %}</button>
+      <span class="scan-count" aria-live="polite"></span>
+      <button type="button" aria-label="Next LiDAR scan" data-step="1">{% include portfolio-icon.html name="arrow" %}</button>
+    </div>
+  </div>
+  <figcaption>
+    <span>USC campus <span class="divider">/</span> LiDAR point cloud</span>
+    <a href="https://sites.google.com/view/uscilab3d/">Dataset {% include portfolio-icon.html name="arrow" %}</a>
+  </figcaption>
+</figure>

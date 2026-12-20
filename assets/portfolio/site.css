@@ -1,0 +1,167 @@
+@font-face { font-family:Lato; src:url(fonts/lato-latin-400-normal.woff2) format("woff2"); font-weight:400; font-display:swap }
+@font-face { font-family:Lato; src:url(fonts/lato-latin-700-normal.woff2) format("woff2"); font-weight:700; font-display:swap }
+@font-face { font-family:Lato; src:url(fonts/lato-latin-400-italic.woff2) format("woff2"); font-style:italic; font-weight:400; font-display:swap }
+
+:root {
+  --accent:#115dc0;
+  --faint:#485267;
+  --mono:Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+html { scroll-padding-top:24px; -webkit-text-size-adjust:100% }
+body { margin:0; background:white; color:#131519; font:1.04rem/1.38 Lato,Arial,sans-serif }
+h1,h2,h3,p,figure,ul { margin:0 }
+h1,h2 { font-weight:400; line-height:1.21 }
+h1 { font-size:2.08rem; letter-spacing:-.02em }
+h2 { font-size:1.45rem; margin-bottom:14px }
+h3 { font-size:1em }
+a,summary { color:var(--accent); text-decoration:none }
+a:hover,summary:hover { color:#ac4900; text-decoration:underline; text-underline-offset:3px }
+a:focus-visible,summary:focus-visible,select:focus-visible,button:focus-visible,canvas:focus-visible { outline:2px solid #2981e2; outline-offset:3px }
+button,select { font:inherit; color:inherit }
+button,select,summary { cursor:pointer }
+img,video { display:block; max-width:100%; height:auto }
+.wrap { width:min(800px,100% - 48px); margin-inline:auto }
+.sr-only,.skip:not(:focus) { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.skip:focus { position:absolute; top:5px; left:5px; z-index:5; padding:10px; background:white }
+.links { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 0 }
+.links a + a::before { content:"/"; color:#60646c; display:inline-block; padding-inline:.48em; font-weight:400 }
+.profile { padding-top:39px }
+.profile h1 { text-align:center; margin-bottom:18px }
+.intro { display:grid; grid-template-columns:1fr 198px; align-items:center; gap:30px }
+.intro p + p { margin-top:13px }
+.portrait { width:100%; aspect-ratio:1; border-radius:50%; object-fit:cover; object-position:50% 43% }
+.profile-links { justify-content:center; margin:19px auto 0 }
+.news,#publications,#experience { margin-top:30px }
+.news ul,.papers,.mentees { list-style:none; padding:0 }
+.news li { display:grid; grid-template-columns:5.3em 1fr; margin-block:4px }
+.news time { font-weight:bold }
+.news details { margin-top:6px }
+.news summary { width:fit-content; font-size:1rem }
+.news details[open] summary { margin-bottom:5px }
+.pub-heading,.section-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px }
+.pub-heading h2,.section-heading h2 { margin:0 }
+.pub-heading h2 span { font-size:.82em }
+.filters select { background:white; border:none; color:var(--accent); font-size:.94rem; padding:3px 1px; text-align:right; max-width:156px }
+.papers { margin-top:24px }
+.papers li { display:grid; grid-template-columns:184px 1fr; gap:26px; align-items:center; margin-bottom:39px; line-height:1.29 }
+.thumbnail { width:100%; max-height:150px; object-fit:contain }
+.papers h3 { font-size:1.065rem; line-height:1.23; margin-bottom:2px; text-wrap:pretty }
+.equal { font-size:.88em; color:var(--faint); white-space:nowrap }
+.award { margin-left:.25em; color:#a33415; font-weight:bold }
+.papers .links { margin-top:2px }
+.papers .summary { margin-top:9px }
+#experience { padding-top:4px }
+.timeline article { display:grid; grid-template-columns:184px 1fr; gap:26px; margin-block:22px }
+.timeline .time { color:var(--faint); font-size:.96rem }
+.timeline .time span { display:block; color:#171a20 }
+.job-title,.eyebrow { font-style:italic }
+.timeline p:not(.job-title),.timeline .link-arrow { margin-top:8px }
+.crumb,.link-arrow svg,.back-top svg { display:none }
+.link-arrow { display:inline-block }
+.site-nav { margin-block:31px 24px }
+.site-nav a[aria-current] { color:#15181c }
+.page-intro { margin:20px 0 30px }
+.page-intro h1 { margin-bottom:13px }
+.page-intro .profile-links { justify-content:start; margin-top:11px }
+.page-intro.about { display:grid; grid-template-columns:1fr 150px; gap:30px; align-items:center }
+.stories article { margin-block:35px }
+.stories h2 { margin-bottom:12px }
+.stories p + p { margin-top:11px }
+.stories .resources,.stories .link-arrow { margin-top:10px }
+.stories .resources { display:flex; align-items:baseline; gap:5px 16px; flex-wrap:wrap }
+.resources .link-arrow { margin:0 }
+.stories figure { margin:15px auto 0; max-width:550px }
+.stories .media-pair { display:grid; grid-template-columns:1fr 1fr; gap:20px }
+.stories .media-pair figure { width:100%; margin:20px 0 0 }
+.robot-film video { width:100%; background:#111; aspect-ratio:1.46; border-radius:5px }
+.eyebrow { display:block; font-size:.96rem; margin-bottom:6px; color:var(--faint) }
+.roles-date { font-size:.94rem; color:var(--faint); margin-top:9px }
+.appointments { margin-bottom:29px }
+.appointments h2 { margin-bottom:7px }
+.appointments ul { list-style:none; padding:0 }
+.appointments li { display:grid; grid-template-columns:184px 1fr; gap:26px; padding:7px 0; border-bottom:1px solid #e7ebf0; break-inside:avoid }
+.appointments a { justify-self:start }
+.mentees { columns:2; column-gap:32px; line-height:1.7 }
+.footer-content { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; font-size:.93rem; color:var(--faint); gap:10px; margin:44px auto 30px; border-top:1px solid #e4e7ed; padding-top:18px }
+/* The scan stays interactive without loading a third-party 3D engine. */
+.viewer { min-width:0 }
+.scan-area { background:#07141d; aspect-ratio:1.46; border-radius:16px; position:relative; color:#f4f9ff; isolation:isolate; overflow:hidden; user-select:none; -webkit-user-select:none }
+.scan-area::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(#07141deb,transparent 23%,transparent 75%,#07141de8); z-index:-1 }
+.scan-area canvas,.scan-still { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover }
+canvas { cursor:grab; touch-action:pan-y }
+canvas.dragging { cursor:grabbing }
+canvas:focus-visible { outline-offset:-4px; border-radius:16px }
+.scan-id,.viewer-tools,.drag-note,.scan-switch { position:absolute; display:flex; align-items:center; gap:7px }
+.scan-id { top:21px; left:22px; font:500 13px/1.3 var(--mono); letter-spacing:.045em; pointer-events:none }
+.scan-id::before { content:""; background:#66ebc6; width:7px; height:7px; border-radius:50%; margin-right:2px }
+.viewer-tools { top:12px; right:14px }
+.scan-area button { display:grid; place-items:center; width:35px; height:35px; border:1px solid #ebfffa40; border-radius:50%; background:#0d202cab }
+.scan-area button:hover,.scan-area button:focus-visible { background:#244653; border-color:#a6cbc8 }
+.scan-area button .icon { width:17px; height:17px }
+[data-expand][aria-expanded="true"] svg:first-child,[data-expand][aria-expanded="false"] svg:last-child { display:none }
+.drag-note { left:21px; bottom:20px; font-size:13px; letter-spacing:.01em; font-weight:500; pointer-events:none }
+.drag-note .icon { width:16px; height:16px }
+.scan-switch { right:14px; bottom:13px; gap:12px }
+.scan-count { font:12px var(--mono); white-space:nowrap }
+.scan-dialog { padding:0; border:0; background:transparent; width:min(93vw,132vh); max-width:96vw; border-radius:16px }
+.scan-dialog::backdrop { background:#051814db }
+.scan-dialog .scan-area { max-height:89dvh; width:100% }
+.scan-dialog canvas { touch-action:none }
+.viewing-scan { overflow:hidden }
+figcaption { font-size:13.5px; line-height:1.5; color:var(--faint); margin-top:12px; letter-spacing:.005em }
+.viewer figcaption { display:flex; align-items:center; justify-content:space-between }
+.divider { color:#798b85; margin:0 6px }
+.viewer figcaption a { display:inline-flex; align-items:center; gap:5px; font-weight:620; color:var(--accent) }
+
+.scan-area button { padding:0 }
+.scan-area { border-radius:5px }
+.scan-id { left:12px; top:17px }
+.viewer-tools { top:9px; right:10px }
+.drag-note { left:12px; bottom:16px }
+.scan-switch { gap:7px; right:10px; bottom:9px }
+.icon { display:inline-block; flex-shrink:0 }
+@media (max-width:730px) {
+  .wrap { width:calc(100% - 38px) }
+  .profile { padding-top:25px }
+  .intro { grid-template-columns:1fr 155px; gap:20px }
+  .papers li,.timeline article { grid-template-columns:144px 1fr; gap:19px }
+  .stories .media-pair { grid-template-columns:1fr; gap:0 }
+}
+@media (max-width:590px) {
+  body { font-size:1rem; line-height:1.42 }
+  .profile h1 { font-size:1.88rem; margin:0 0 14px }
+  .intro,.page-intro.about { display:flex; flex-direction:column-reverse; gap:16px }
+  .intro .portrait,.page-intro.about .portrait { width:130px; margin-inline:auto }
+  .profile-links { margin-top:14px; line-height:1.65 }
+  .links { column-gap:14px }
+  .links a + a::before { content:none }
+  .site-nav { margin-block:19px }
+  .news li { grid-template-columns:4.95em minmax(0,1fr); margin-block:9px }
+  .news,#publications,#experience { margin-top:25px }
+  h2 { font-size:1.32rem }
+  .pub-heading { gap:5px 12px }
+  .filters select { font-size:1rem; text-align:left; padding-inline:0 }
+  .papers { margin-top:16px }
+  .papers li { display:flex; flex-direction:column; align-items:stretch; margin-bottom:31px; gap:12px; line-height:1.37 }
+  .papers .thumbnail { width:min(78%,280px); margin-inline:auto; max-height:162px }
+  .papers h3 { font-size:1.07rem; margin-bottom:4px }
+  .papers .links { margin-top:4px; line-height:1.55 }
+  .timeline article { display:flex; flex-direction:column; gap:5px }
+  .timeline .time { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px }
+  .appointments li { grid-template-columns:1fr; gap:2px; padding:9px 0 }
+  .appointments li span { font-size:.95rem }
+  .mentees { columns:1 }
+  .footer-content { margin-top:32px; justify-content:center; flex-direction:column }
+}
+@media (max-width:365px) {
+  .drag-note { display:none }
+  .scan-id { font-size:11px }
+  .viewer figcaption { flex-wrap:wrap }
+}
+@media print {
+  .wrap { width:100% }
+  nav.site-nav,.filters,.back-top { display:none }
+  .papers li,.timeline article { break-inside:avoid }
+}

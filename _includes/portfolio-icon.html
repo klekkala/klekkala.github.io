@@ -1,0 +1,19 @@
+<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false">
+{%- case include.name -%}
+{% when "external" %}<path d="M5 19 19 5M6 5h13v13"/>
+{% when "arrow" %}<path d="M3 12h17m-7-7 7 7-7 7"/>
+{% when "left" %}<path d="M21 12H4m7-7-7 7 7 7"/>
+{% when "up" %}<path d="M12 21V3m-7 7 7-7 7 7"/>
+{% when "email" %}<rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/>
+{% when "github" %}<path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.3-3.9-1.3-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.3.5-2.3 1.2-3.1-.1-.2-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a11 11 0 0 1 5.7 0C17 5.2 18 5.5 18 5.5c.6 1.6.2 2.9.1 3.1.7.8 1.1 1.8 1.1 3.1 0 4.3-2.6 5.3-5.1 5.6.4.4.7 1 .7 2.1v3c0 .3.2.6.8.5A11.3 11.3 0 0 0 12 .9Z"/>
+{% when "linkedin" %}<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.7 1.5h16.6a2.2 2.2 0 0 1 2.2 2.2v16.6a2.2 2.2 0 0 1-2.2 2.2H3.7a2.2 2.2 0 0 1-2.2-2.2V3.7a2.2 2.2 0 0 1 2.2-2.2Zm1.1 8h3.1v9.8H4.8Zm1.55-5.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm3.7 5.1H13v1.32a3.3 3.3 0 0 1 3.03-1.59c3.18 0 3.76 2.03 3.76 4.68v5.39h-3.07v-4.76c0-1.14-.02-2.61-1.59-2.61-1.59 0-1.88 1.24-1.88 2.52v4.85h-3.2Z"/>
+{% when "scholar" %}<path d="m1 9 11-6 11 6-11 6L1 9ZM5 12v5c4 3.7 10 3.7 14 0v-5m3-2v7"/>
+{% when "menu" %}<path d="M2 8h20M2 16h20"/>
+{% when "close" %}<path d="m5 5 14 14M5 19 19 5"/>
+{% when "expand" %}<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+{% when "reset" %}<path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/>
+{% when "drag" %}<path d="M3 12h18m-4-4 4 4-4 4M7 8l-4 4 4 4M12 3v18m-3-15 3-3 3 3M9 18l3 3 3-3"/>
+{% when "award" %}<circle cx="12" cy="9" r="6.5"/><path d="M8 14 6 22l6-3 6 3-2-8"/>
+{% when "pin" %}<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/>
+{%- endcase -%}
+</svg>

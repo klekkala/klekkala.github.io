@@ -1,0 +1,2 @@
+{% assign linked_paper = site.data.selected_papers | where: "id", include.id | first %}
+<a class="link-arrow" href="{{ linked_paper.url | relative_url | escape }}">{{ include.label | default: linked_paper.venue }} {% include portfolio-icon.html name="external" %}</a>

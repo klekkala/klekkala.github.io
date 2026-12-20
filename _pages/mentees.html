@@ -1,0 +1,32 @@
+---
+layout: portfolio
+title: Mentoring at USC
+description: Kiran Lekkala’s research mentees at the University of Southern California and their work in industry and academia.
+permalink: /mentees/
+---
+<section class="page-intro">
+  <h1>Mentoring at USC</h1>
+  <p>During my PhD at USC, I mentored 41 undergraduate and master’s students on research projects in robotics, computer vision and machine learning. Here’s where some of them work and study today.</p>
+  <p class="roles-date">Current roles as of {{ site.data.mentees.updated | escape }}</p>
+</section>
+{% for group in site.data.mentees.groups %}
+<section class="appointments">
+  <h2>{{ group.title | escape }}</h2>
+  <ul>
+    {% for student in group.students %}
+    <li>
+      <a href="{{ student.url | escape }}">{{ student.name | escape }}</a>
+      <span><strong>{{ student.organization | escape }}</strong>{% if student.role %} · {{ student.role | escape }}{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+<section>
+  <h2>Other mentees</h2>
+  <ul class="mentees">
+    {% for student in site.data.mentees.other %}
+    <li>{% if student.url %}<a href="{{ student.url | escape }}">{{ student.name | escape }}</a>{% else %}{{ student.name | escape }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+</section>

@@ -1,0 +1,10 @@
+<nav class="links profile-links" aria-label="Contact and profiles">
+  <a href="mailto:{{ site.author.email }}">Email</a>
+  <a href="{{ '/files/kiran_resume.pdf' | relative_url }}">CV</a>
+  {% if page.url == "/" %}<a href="{{ '/bio/' | relative_url }}">Biography</a>{% endif %}
+  <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
+  <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+  <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
+  <a href="{{ '/research/' | relative_url }}">Projects</a>
+  {% if page.url == "/" %}<a href="{{ '/mentees/' | relative_url }}">Mentees</a>{% endif %}
+</nav>

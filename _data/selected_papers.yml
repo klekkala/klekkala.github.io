@@ -1,0 +1,161 @@
+# The homepage and research page share these links. Use site-relative paths for local papers.
+- id: vep
+  title: Value Explicit Pretraining for Learning Transferable Representations
+  authors: Kiran Lekkala, Henghui Bao, Sumedh A. Sontakke, Erdem Bıyık, Laurent Itti
+  venue: IEEE Robotics and Automation Letters
+  year: 2026
+  url: https://liralab.usc.edu/pdfs/publications/lekkala2026value.pdf
+  topics: [Robotics, Machine learning]
+  image: /images/vep_img.png
+  alt: Learning visual representations from unlabeled demonstrations
+  summary: We pretrained vision encoders using demonstrations without action labels. On visual navigation and Atari tasks, this
+    improved sample efficiency by up to 3×.
+  links:
+  - label: Website
+    url: https://sites.google.com/view/value-explicit-pretraining/
+  - label: Demo
+    url: https://henghuib.github.io/images/VEP.mp4
+
+- id: uscilab3d
+  title: "USCILab3D: A Large-scale, Long-term, Semantically Annotated Outdoor Dataset"
+  authors: Kiran Lekkala*, Henghui Bao*, Peixu Cai, Wei Zer Lim, Chen Liu, Laurent Itti
+  equal: true
+  venue: NeurIPS · Datasets and Benchmarks
+  year: 2024
+  url: https://proceedings.neurips.cc/paper_files/paper/2024/file/628433f240414517fd95164b4275f5cc-Paper-Datasets_and_Benchmarks_Track.pdf
+  topics: [Robotics, Computer vision]
+  image: /assets/portfolio/campus.webp
+  alt: A LiDAR sweep of USC campus paths and trees
+  summary: I built Beobot-v3 and collected 18 million images and 1.8 million point clouds over a year on the USC campus.
+  links:
+  - label: Website
+    url: https://sites.google.com/view/uscilab3d/
+  - label: Demo
+    url: https://klekkala.github.io/go/uscilab3d-results/#demo
+  - label: Methods & Results
+    url: https://klekkala.github.io/go/uscilab3d-results/
+  - label: LiDAR viewer
+    url: /research/#campus-scans
+
+- id: open-x
+  title: "Open X-Embodiment: Robotic Learning Datasets and RT-X Models"
+  authors: Open X-Embodiment Collaboration (Kiran Lekkala, coauthor)
+  venue: ICRA
+  year: 2024
+  award: Best Conference Paper
+  url: https://arxiv.org/pdf/2310.08864
+  topics: [Robotics, Machine learning]
+  image: /assets/portfolio/open-x.webp
+  alt: Robot arms performing manipulation tasks across datasets
+  summary: We studied how robots with different bodies can learn new skills from one another’s demonstrations.
+  links:
+  - label: Website
+    url: https://robotics-transformer-x.github.io/
+  - label: Demo
+    url: https://robotics-transformer-x.github.io/video/teaser_compressed.mp4
+  - label: Press
+    url: https://spectrum.ieee.org/global-robotic-brain
+
+- id: rendering
+  title: Language-Guided Video Rendering in 3D Gaussian Splatting using Sparse Spatial-Semantic Attributes
+  authors: Kiran Lekkala, Tsung-Wei Huang, Guan-Ming Su
+  venue: ICNC
+  year: 2026
+  url: https://www.conf-icnc.org/2026/papers/p866-lekkala.pdf
+  topics: [Computer vision]
+  image: /assets/portfolio/rendering.jpg
+  alt: Predicted and reference camera trajectories through a 3D scene
+  summary: Our system turns a text prompt into a camera path and renders video from new viewpoints using 3D Gaussian splatting.
+
+- id: world-model
+  title: Bird’s Eye View Based Pretrained World Model for Visual Navigation
+  authors: Kiran Lekkala, Chen Liu, Laurent Itti
+  venue: ISRR
+  year: 2024
+  url: /files/fpvbev.pdf
+  topics: [Robotics, Computer vision]
+  image: /assets/portfolio/carla.webp
+  alt: Transferring a navigation policy from CARLA to a real robot
+  summary: A robot using our pretrained world model reached its goal in 65% of real-world trials, compared with 46% for a ResNet
+    baseline.
+  links:
+  - label: Project
+    url: /research/#navigation
+
+- id: lifelong
+  title: Evaluating Pretrained Models for Deployable Lifelong Learning
+  authors: Kiran Lekkala, Eshan Bhargava, Laurent Itti
+  venue: WACV · 2nd Workshop on Pretraining
+  year: 2024
+  url: https://openaccess.thecvf.com/content/WACV2024W/Pretrain/papers/Lekkala_Evaluating_Pretrained_Models_for_Deployable_Lifelong_Learning_WACVW_2024_paper.pdf
+  topics: [Machine learning]
+  image: /images/deploy_prtr.png
+  alt: Evaluating a pretrained encoder as tasks change
+  summary: We tested how well pretrained models retain skills as reinforcement learning agents encounter new tasks.
+
+- id: simulator
+  title: "Real-world Visual Navigation in a Simulator: A New Benchmark"
+  authors: Henghui Bao*, Kiran Lekkala*, Laurent Itti
+  equal: true
+  venue: CVPR · POETS Workshop
+  year: 2024
+  url: https://openreview.net/forum?id=e2InrwYhK5
+  topics: [Robotics, Computer vision]
+  image: /assets/portfolio/simulator.webp
+  alt: A street scene reconstructed in the simulator
+  summary: We built a benchmark for testing visual navigation in simulated versions of real outdoor environments.
+
+- id: fet
+  title: Ferroelectric FET-based context-switching FPGA enabling dynamic reconfiguration for adaptive deep learning machines
+  authors: Yixin Xu, …, Kiran Lekkala, …, Kai Ni
+  venue: Science Advances
+  year: 2024
+  url: https://www.osti.gov/biblio/2282893
+  topics: [Machine learning]
+  image: /images/fet.png
+  alt: Diagram of a reconfigurable circuit for neural networks
+  summary: We studied hardware that switches between neural network configurations as the task changes.
+  links:
+  - label: PDF
+    url: https://www.osti.gov/servlets/purl/2282893
+
+- id: lightweight
+  title: Lightweight Learner for Shared Knowledge Lifelong Learning
+  authors: Yunhao Ge, …, Kiran Lekkala, …, Laurent Itti
+  venue: Transactions on Machine Learning Research
+  year: 2023
+  url: https://arxiv.org/abs/2305.15591
+  topics: [Machine learning]
+  image: /images/shell_rl.png
+  alt: Robots sharing what they learned on manipulation tasks
+  summary: We studied how lifelong learners can share knowledge across tasks while limiting the resources required by each learner.
+  links:
+  - label: Code
+    url: https://github.com/gyhandy/Shared-Knowledge-Lifelong-Learning
+  - label: Press
+    url: https://viterbischool.usc.edu/news/2023/07/teaching-robots-to-teach-other-robots/
+
+- id: dct
+  title: "USC-DCT: A Collection of Diverse Classification Tasks"
+  authors: Adam M. Jones, …, Kiran Lekkala, Laurent Itti
+  venue: Data
+  year: 2023
+  url: https://doi.org/10.3390/data8100153
+  topics: [Computer vision, Machine learning]
+  image: /images/dct_dataset.png
+  alt: Examples of classification tasks in USC-DCT
+  summary: We assembled diverse image classification tasks to study how models learn and retain knowledge across datasets.
+  links:
+  - label: Code & Dataset
+    url: https://github.com/iLab-USC/USC-DCT
+
+- id: waypoints
+  title: Shaped Policy Search for Evolutionary Strategies using Waypoints
+  authors: Kiran Lekkala, Laurent Itti
+  venue: ICRA
+  year: 2021
+  url: https://arxiv.org/abs/2105.14639
+  topics: [Robotics, Machine learning]
+  image: /images/shaped_search.PNG
+  alt: How waypoints shape policy search
+  summary: We used intermediate waypoints to guide evolutionary policy search toward a goal.
